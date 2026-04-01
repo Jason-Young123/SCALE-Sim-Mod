@@ -270,6 +270,8 @@ class systolic_compute_os:
 
         for fc in range(self.col_fold):
             for fr in range(self.row_fold):
+                #for fr in range(self.row_fold):
+                #for fc in range(self.col_fold):
                 row_start_id = fr * self.arr_row
                 row_end_idx = min(row_start_id + self.arr_row, self.Sr)
                 delta = self.arr_row - (row_end_idx - row_start_id)
@@ -322,6 +324,8 @@ class systolic_compute_os:
 
         for fc in range(self.col_fold):
             for fr in range(self.row_fold):
+                #for fr in range(self.row_fold):
+                #for fc in range(self.col_fold):
                 col_start_id = fc * self.arr_col
                 col_end_idx = min(col_start_id + self.arr_col, self.Sc)
                 delta = self.arr_col - (col_end_idx - col_start_id)
@@ -372,6 +376,8 @@ class systolic_compute_os:
 
         for fc in range(self.col_fold):
             for fr in range(self.row_fold):
+                #for fr in range(self.row_fold):
+                #for fc in range(self.col_fold):
                 row_start_id = fr * self.arr_row
                 row_end_idx = min(row_start_id + self.arr_row, self.Sr)
                 row_delta = self.arr_row - (row_end_idx - row_start_id)

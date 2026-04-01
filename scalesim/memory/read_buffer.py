@@ -439,11 +439,13 @@ class read_buffer:
 
         # Set the line to be prefetched next
         # The module operator is to ensure that the indices wrap around
-        if requested_data_size > self.active_buf_size:
-            # Some elements in the current idx is left out in this case
-            self.next_line_prefetch_idx = num_lines % self.fetch_matrix.shape[0]
-        else:
-            self.next_line_prefetch_idx = (num_lines + 1) % self.fetch_matrix.shape[0]
+        #if requested_data_size > self.active_buf_size:
+        # Some elements in the current idx is left out in this case
+        #   self.next_line_prefetch_idx = num_lines % self.fetch_matrix.shape[0]
+        #else:
+        #   self.next_line_prefetch_idx = (num_lines + 1) % self.fetch_matrix.shape[0]
+        
+        self.next_line_prefetch_idx = int((self.next_line_prefetch_idx + num_lines) % self.fetch_matrix.shape[0])
 
         return (self.last_prefetch_cycle - cycles_arr[-1][0] - 1)   
     #
@@ -522,10 +524,11 @@ class read_buffer:
         self.trace_matrix = np.concatenate((self.trace_matrix, this_prefetch_trace), axis=0)
 
         # Set the line to be prefetched next
-        if requested_data_size > self.active_buf_size:
-            self.next_line_prefetch_idx = num_lines % self.fetch_matrix.shape[0]
-        else:
-            self.next_line_prefetch_idx = (num_lines + 1) % self.fetch_matrix.shape[0]
+        #if requested_data_size > self.active_buf_size:
+        #    self.next_line_prefetch_idx = num_lines % self.fetch_matrix.shape[0]
+        #else:
+        #    self.next_line_prefetch_idx = (num_lines + 1) % self.fetch_matrix.shape[0]
+        self.next_line_prefetch_idx = int((self.next_line_prefetch_idx + num_lines) % self.fetch_matrix.shape[0])
 
         # This does not need to return anything
 

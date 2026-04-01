@@ -1,0 +1,13 @@
+1. layout文件参数:
+L0, 16, 768, 1, 768, 1, 16, 1, 2, 0, 2, 0, 0, 1, 0, 2, 3, 1, 0, 0, 0,
+param0: 左分块矩阵行数
+param1: 左分块矩阵列数, 恒等于左矩阵总列数,会被忽略
+param3: 右分块矩阵行数, = param1
+param5: 右分块矩阵列数
+
+2. 运行指令:
+python3 -m scalesim.scale -t GEMM_topology.csv -l GEMM_layout.csv -c GEMM.cfg -p outdir -i gemm -s Y
+
+
+整理全部代码:
+find . -name "*.py" -exec sh -c 'echo "********"; echo "$1"; echo "********"; cat "$1"; echo -e "\n"' _ {} \; > allcode.txt
